@@ -210,16 +210,21 @@ footer{text-align:center;padding:30px;opacity:.5;font-size:13px;}
 <section id="contact" class="finalcta reveal" style="border-radius:24px;">
   <div class="tag">Get In Touch</div>
   <h2>Your water deserves intelligence.</h2>
-  <p style="opacity:.7;margin-bottom:26px;">Phone: +91 93166 59959 &nbsp;•&nbsp; Email: gurukirpawaterfilter@gmail.com</p>
+  <p style="opacity:.7;margin-bottom:6px;">📞 93166-59959 &nbsp;•&nbsp; 90414-76320</p>
+  <p style="opacity:.7;margin-bottom:6px;">✉️ gurukirpawaterfilter@gmail.com</p>
+  <p style="opacity:.7;margin-bottom:26px;">📍 Near HDFC Bank, Raman Mandi</p>
   <a href="tel:+919316659959" class="cta">Experience Neerveda Smart RO</a>
 
-  <form class="formbox" action="https://formspree.io/f/mbgjrldp" method="POST">
+  <form class="formbox" id="enquiryForm" action="https://formspree.io/f/mbgjrldp" method="POST">
     <input type="text" name="name" placeholder="Your Name" required>
     <input type="tel" name="phone" placeholder="Phone Number" required>
     <input type="email" name="email" placeholder="Email Address" required>
     <textarea name="message" placeholder="What do you need? (Installation, Service, etc.)"></textarea>
     <button type="submit">Send Enquiry</button>
   </form>
+  <div id="thankyou" style="display:none;text-align:center;margin-top:20px;color:var(--cyan);font-family:'Space Grotesk',sans-serif;font-size:16px;">
+    ✅ Thank you! We've received your enquiry — our team will contact you soon.
+  </div>
 </section>
 
 <footer>&copy; 2026 Neerveda Smart RO. All rights reserved.</footer>
@@ -260,7 +265,25 @@ document.querySelectorAll('.counter').forEach(el=>{
     }
   });
 });
+const form = document.getElementById('enquiryForm');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  const data = new FormData(form);
+  fetch(form.action, {
+    method: 'POST',
+    body: data,
+    headers: {'Accept': 'application/json'}
+  }).then(response => {
+    if(response.ok){
+      form.style.display = 'none';
+      document.getElementById('thankyou').style.display = 'block';
+    } else {
+      alert('Something went wrong. Please try calling us directly.');
+    }
+  }).catch(() => {
+    alert('Network error. Please check your internet and try again.');
+  });
+});
 </script>
 </body>
 </html>
-
